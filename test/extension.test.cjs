@@ -3,7 +3,7 @@ const path = require("node:path");
 const { test } = require("node:test");
 const { chromium } = require("playwright");
 
-test("the extension changes the layout and canvas only on ERDCloud", async (t) => {
+test("the extension changes only the layout on ERDCloud", async (t) => {
   const extensionPath = path.resolve(__dirname, "..");
   const context = await chromium.launchPersistentContext("", {
     channel: "chromium",
@@ -26,12 +26,12 @@ test("the extension changes the layout and canvas only on ERDCloud", async (t) =
 
   const page = context.pages()[0];
   const cases = [
-    ["https://erdcloud.com/", "0px", "500px", "1000", "1160"],
-    ["https://www.erdcloud.com/", "0px", "500px", "1000", "1160"],
-    ["https://example.com/", "240px", "240px", "640", "800"],
+    ["https://erdcloud.com/", "0px", "500px"],
+    ["https://www.erdcloud.com/", "0px", "500px"],
+    ["https://example.com/", "240px", "240px"],
   ];
 
-  for (const [url, adWidth, wrapWidth, canvasWidth, resizedWidth] of cases) {
+  for (const [url, adWidth, wrapWidth] of cases) {
     await t.test(url, async () => {
       await page.goto(url);
       const widths = await page.evaluate(() => ({
@@ -47,10 +47,10 @@ test("the extension changes the layout and canvas only on ERDCloud", async (t) =
         document.body.append(canvas);
       });
       const canvas = page.locator("#erdCanvas");
-      assert.equal(await canvas.getAttribute("width"), canvasWidth);
+      assert.equal(await canvas.getAttribute("width"), "640");
 
       await canvas.evaluate((element) => { element.width = 800; });
-      assert.equal(await canvas.getAttribute("width"), resizedWidth);
+      assert.equal(await canvas.getAttribute("width"), "800");
     });
   }
 });
