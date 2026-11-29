@@ -1,0 +1,8 @@
+.erd-ads-area {
+  width: 0 !important;
+  min-width: 0 !important;
+}
+
+.wrapContentERD .erdWrap {
+  width: 100% !important;
+}

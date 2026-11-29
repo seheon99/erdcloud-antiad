@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "ERDCloud Anti-Ad",
+  "version": "1.0.0",
+  "description": "Sets the ERDCloud ad area width to zero.",
+  "content_scripts": [
+    {
+      "matches": ["https://erdcloud.com/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
