@@ -12,9 +12,7 @@
   "content_scripts": [
     {
       "matches": ["https://erdcloud.com/*", "https://www.erdcloud.com/*"],
-      "css": ["content.css"],
-      "js": ["content.js"],
-      "run_at": "document_start"
+      "css": ["content.css"]
     }
   ]
 }
